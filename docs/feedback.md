@@ -1,3 +1,11 @@
+# Historical implementation feedback
+
+Editorial scope note — 2026-11-29: the report below is retained as earlier feedback, not current
+acceptance or approval to perform its recommended work. Its contact-form and new-demo-site statements
+do not describe the current Portfolio. The site now uses direct email, LinkedIn and phone links;
+follow the [maintenance index](README.md) and [November 28 review](visual-review-20261128.md) for the
+current workflow and recorded verification. The original report body is preserved below.
+
 ### Portfolio Review & Professional Implementation Report
 
 #### 1. Implemented Improvements
