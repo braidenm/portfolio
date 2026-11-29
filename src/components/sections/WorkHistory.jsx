@@ -7,7 +7,7 @@ import { workHistory } from '../../data/workHistory';
 const WorkHistory = () => {
   return (
     <>
-      <SectionContainer id="work-history" sx={{ bgcolor: 'background.paper' }}>
+      <SectionContainer id="work-history" sx={{ bgcolor: '#FFFFFF' }}>
         <Container maxWidth="lg">
           <Grid container spacing={{ xs: 3, md: 8 }} alignItems="end" sx={{ mb: 6 }}>
             <Grid item xs={12} md={7}>

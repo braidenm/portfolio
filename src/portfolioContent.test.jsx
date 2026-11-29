@@ -78,20 +78,16 @@ test('personal projects stay separate from professional outcomes and explain ado
   expect(work.textContent).toContain('Ports/adapters adoption is partial');
   expect(work.textContent).toContain('The Developer guide records each integration’s scope and activation limits');
   expect(work.textContent).not.toContain('federated OIDC, and MCP are not enabled');
-  expect(work.querySelectorAll('details')).toHaveLength(3);
+  expect(work.querySelectorAll('details')).toHaveLength(2);
   expect([...work.querySelectorAll('details')].every((detail) => !detail.open)).toBe(true);
   const walkthrough = work.querySelector('a[href$="/walkthroughs/media-removal"]');
   expect(walkthrough).not.toBeNull();
   expect(walkthrough.closest('details')).toBeNull();
   expect(work.textContent).toContain('physical-device acceptance');
   expect(work.textContent).not.toMatch(/millions|10,000|60\+|error.free|guarantee|Collectors|interview/i);
-  expect(work.querySelectorAll('article')).toHaveLength(3);
-  const demo = work.querySelector('article[aria-labelledby="joshs-forest-services-title"]');
-  expect(demo.textContent).toContain('Portfolio demo');
-  const demoLink = demo.querySelector('a[href="https://josh.braidenmiller.com/"]');
-  expect(demoLink.textContent).toBe('View demo');
-  expect(demoLink.getAttribute('rel')).toBe('noopener noreferrer');
-  expect(demo.querySelector('a[href*="github.com"]')).toBeNull();
+  expect(work.querySelectorAll('article')).toHaveLength(2);
+  expect(work.textContent).not.toMatch(/Josh|forest services|portfolio demo/i);
+  expect(work.querySelector('a[href*="josh."]')).toBeNull();
 });
 
 test('technical evidence uses real released developer topic URLs with safe external links', () => {

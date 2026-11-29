@@ -4,7 +4,7 @@ import SectionContainer from '../common/SectionContainer';
 import { skillGroups } from '../../data/skills';
 
 const Skills = () => (
-  <SectionContainer id="skills" sx={{ bgcolor: 'background.paper' }}>
+  <SectionContainer id="skills" sx={{ background: 'linear-gradient(180deg, #FFF8EC 0%, #EDF3FA 18%, #EDF3FA 100%)' }}>
     <Container maxWidth="lg">
       <Grid container spacing={{ xs: 3, md: 8 }} alignItems="end" sx={{ mb: 5 }}>
         <Grid item xs={12} md={7}>
