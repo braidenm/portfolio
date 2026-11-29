@@ -7,7 +7,7 @@ export const personalInfo = {
   phone: '(219)743-2686',
   github: 'https://github.com/braidenm',
   linkedin: 'https://www.linkedin.com/in/braiden-miller-64173015/',
-  aboutMe: 'I am a Colorado-based software engineer and technical lead. I have led large projects and guided engineering teams, with a focus on backend systems, API standards, shared libraries, and safe migrations.',
+  aboutMe: 'I am a Colorado-based software engineer with a background in business management.',
   heroDescription: 'As a technical lead, I guide large backend projects with product and engineering teams. I set API standards and build reusable search libraries to make implementation and design reviews more consistent.',
 };
 
@@ -50,5 +50,5 @@ export const certifications = {
 };
 
 export const experience = {
-  description: 'Before software engineering, I spent more than seven years in multi-unit retail management. That experience shapes how I lead technical work, coach engineers, document tradeoffs, and balance business needs with technical debt.',
+  description: 'Before engineering, I spent more than seven years in multi-unit retail management. That experience helps me plan work, coach teams, and explain tradeoffs.',
 };

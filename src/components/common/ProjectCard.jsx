@@ -24,7 +24,7 @@ const ProjectCard = ({ project }) => (
     </Stack>
     {project.exampleLink && <Link href={project.exampleLink.href} target="_blank" rel="noopener noreferrer" sx={{ display: 'inline-block', py: 1.5, mt: 1 }}>{project.exampleLink.label}</Link>}
     <Box component="details" className="portfolio-details" sx={{ mt: 3 }}>
-      <summary>Implementation and tests</summary>
+      <summary>{project.detailsLabel}</summary>
       <Grid container spacing={3} sx={{ pt: 1 }}>
         <Grid item xs={12}><EvidenceList title={project.deliveryEvidenceTitle} items={project.deliveryEvidence} /></Grid>
       </Grid>

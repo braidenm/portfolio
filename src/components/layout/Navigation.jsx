@@ -1,12 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Box, Button, Drawer, List, ListItem, ListItemButton, ListItemText, IconButton, useTheme, useMediaQuery } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import { useLocation } from 'react-router-dom';
 import { NAV_ITEMS } from '../../utils/constants';
+import { focusSection, isPlainNavigation } from '../../utils/sectionNavigation';
 
 const Navigation = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const pendingSection = useRef(null);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const location = useLocation();
@@ -19,20 +21,28 @@ const Navigation = () => {
         setActiveSection(NAV_ITEMS[NAV_ITEMS.length - 1].section);
         return;
       }
-      for (const item of NAV_ITEMS) {
+      const current = [...NAV_ITEMS].reverse().find((item) => {
         const element = document.getElementById(item.section);
-        if (element && position >= element.offsetTop && position < element.offsetTop + element.offsetHeight) setActiveSection(item.section);
-      }
+        return element && element.getBoundingClientRect().top + window.scrollY <= position;
+      });
+      if (current) setActiveSection(current.section);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
     handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => { window.removeEventListener('scroll', handleScroll); window.removeEventListener('resize', handleScroll); };
   }, [location.pathname]);
 
   useEffect(() => {
-    if (location.pathname !== '/' || !location.hash) return;
-    document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start' });
-  }, [location.pathname, location.hash]);
+    if (location.pathname !== '/') return;
+    const arrive = () => {
+      const id = window.location.hash.slice(1);
+      if (!pendingSection.current && NAV_ITEMS.some((item) => item.section === id)) focusSection(id);
+    };
+    arrive();
+    window.addEventListener('hashchange', arrive);
+    return () => window.removeEventListener('hashchange', arrive);
+  }, [location.pathname]);
 
   const hrefFor = (section) => location.pathname === '/' ? '#' + section : '/#' + section;
   const drawer = (
@@ -40,7 +50,11 @@ const Navigation = () => {
       <List>
         {NAV_ITEMS.map((item) => (
           <ListItem key={item.section} disablePadding>
-            <ListItemButton component="a" href={hrefFor(item.section)} onClick={() => setMobileOpen(false)}
+            <ListItemButton component="a" href={hrefFor(item.section)} onClick={(event) => {
+              if (!isPlainNavigation(event)) return;
+              pendingSection.current = item.section;
+              setMobileOpen(false);
+            }}
               aria-current={activeSection === item.section ? 'location' : undefined}
               sx={{ textAlign: 'center', minHeight: 48, color: activeSection === item.section ? 'primary.main' : 'inherit' }}>
               <ListItemText primary={item.label} primaryTypographyProps={{ fontWeight: activeSection === item.section ? 700 : 400 }} />
@@ -54,14 +68,25 @@ const Navigation = () => {
   return isMobile ? (
     <>
       <IconButton color="inherit" aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-        aria-expanded={mobileOpen} onClick={() => setMobileOpen((open) => !open)} sx={{ color: 'white', minWidth: 44, minHeight: 44 }}><MenuIcon /></IconButton>
-      <Drawer variant="temporary" open={mobileOpen} onClose={() => setMobileOpen(false)} ModalProps={{ keepMounted: true }}
+        aria-expanded={mobileOpen} aria-controls="portfolio-mobile-navigation" onClick={() => setMobileOpen((open) => !open)} sx={{ color: 'white', minWidth: 44, minHeight: 44 }}><MenuIcon /></IconButton>
+      <Drawer variant="temporary" open={mobileOpen} onClose={() => setMobileOpen(false)}
+        ModalProps={{ keepMounted: true, disableRestoreFocus: Boolean(pendingSection.current) }}
+        PaperProps={{ component: 'nav', id: 'portfolio-mobile-navigation', 'aria-label': 'Sections' }}
+        SlideProps={{ onExited: () => {
+          const id = pendingSection.current;
+          pendingSection.current = null;
+          if (id) focusSection(id);
+        } }}
         sx={{ '& .MuiDrawer-paper': { boxSizing: 'border-box', width: 240 } }}>{drawer}</Drawer>
     </>
   ) : (
     <Box component="nav" aria-label="Sections" sx={{ display: 'flex', gap: { md: 0.5, lg: 1 } }}>
       {NAV_ITEMS.map((item) => (
-        <Button key={item.section} component="a" href={hrefFor(item.section)} aria-current={activeSection === item.section ? 'location' : undefined}
+        <Button key={item.section} component="a" href={hrefFor(item.section)} onClick={(event) => {
+          // Changed hashes arrive once through hashchange. Re-selecting this
+          // section has no native event, so handle that case directly.
+          if (isPlainNavigation(event) && location.pathname === '/' && window.location.hash === '#' + item.section) focusSection(item.section);
+        }} aria-current={activeSection === item.section ? 'location' : undefined}
           sx={{ color: activeSection === item.section ? 'primary.light' : 'white', fontWeight: activeSection === item.section ? 700 : 400,
             minHeight: 44, px: { md: 1.25, lg: 3 }, '&:hover': { bgcolor: 'rgba(255,255,255,0.1)', color: 'primary.light' } }}>{item.label}</Button>
       ))}

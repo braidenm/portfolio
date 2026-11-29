@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Fab, Zoom } from '@mui/material';
 import { KeyboardArrowUp } from '@mui/icons-material';
+import { focusSection } from '../../utils/sectionNavigation';
 
 const ScrollToTop = () => {
   const [show, setShow] = useState(false);
@@ -9,11 +10,13 @@ const ScrollToTop = () => {
     const handleScroll = () => {
       setShow(window.scrollY > 400);
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const handleClick = () => {
+    focusSection('home');
     window.scrollTo({
       top: 0,
       behavior: typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
