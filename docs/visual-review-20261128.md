@@ -42,3 +42,22 @@ assertion was relaxed to obtain the final result.
 Public live deployment acceptance is recorded separately on the PR. No
 physical-device PDF painting, screen-reader conformance, external profile
 availability, authenticated journey or production feature mutation is claimed.
+## Technical leadership follow-up
+
+The owner then confirmed leading large projects and engineering teams as a
+technical lead, and implementing API standards and search libraries. Their
+purpose was standardized handling, reusable code, consistency, good design and
+reviews. The opening and highlight band now lead with that scope; existing
+standards/library/coaching experience is visible before the role disclosure.
+Search performance and same-day-fix examples remain visible in experience.
+Career titles, dates, numbers and resume bytes are unchanged. Staff appears as
+a hiring interest, not a claimed employment title or company-wide level.
+
+All 14 content tests and the final production build pass (Node 24.22.2, main
+JavaScript 122.57 kB gzip). The final fixed build is checked separately across
+the same 18 browser/viewport journeys, including visible leadership copy and
+API standards outside disclosures. An intermediate run passed 15/18 before a
+local rebuild removed its served assets and prevented three WebKit pages from
+mounting. That run is retained and excluded from final acceptance; the final
+build is held constant during the complete browser run. No production defect,
+retry-success or relaxed-assertion claim follows from the intermediate run.

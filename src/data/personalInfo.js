@@ -7,8 +7,8 @@ export const personalInfo = {
   phone: '(219)743-2686',
   github: 'https://github.com/braidenm',
   linkedin: 'https://www.linkedin.com/in/braiden-miller-64173015/',
-  aboutMe: 'I am a Colorado-based senior software engineer focused on Java, Kotlin, and Spring backend systems. My work spans API contracts, event-driven workflows, third-party integrations, and migrations that keep existing systems running during change.',
-  heroDescription: 'I build backend systems with product and engineering teams. My work includes APIs, safe data migrations, and practical improvements to performance and delivery.',
+  aboutMe: 'I am a Colorado-based software engineer and technical lead. I have led large projects and guided engineering teams, with a focus on backend systems, API standards, shared libraries, and safe migrations.',
+  heroDescription: 'As a technical lead, I guide large backend projects with product and engineering teams. I set API standards and build reusable search libraries to make implementation and design reviews more consistent.',
 };
 
 export const education = {

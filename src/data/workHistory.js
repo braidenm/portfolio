@@ -1,7 +1,7 @@
 export const professionalOutcomes = [
-  { value: 'Planned releases delivered', label: 'Aligned product and engineering teams around phased plans and clear dependencies.' },
+  { value: 'Technical leadership', label: 'Led large projects and engineering teams, aligning product and engineering around phased delivery plans.' },
+  { value: 'API standards and shared libraries', label: 'Standardized common handling and reusable code, giving teams a consistent basis for API design and review.' },
   { value: 'Domains moved out of a monolith', label: 'Kept old and new systems synchronized, checked parity, and retained a safe cutback path.' },
-  { value: 'Slow searches improved', label: 'Replaced a 60+ second search path with sub-second Elasticsearch results.' },
 ];
 
 export const workHistory = [
@@ -10,13 +10,14 @@ export const workHistory = [
     company: 'Pax8',
     position: 'Senior Software Engineer II',
     duration: '2022 - Present',
+    highlightCount: 5,
     description: [
-      'Delivered platform releases on schedule by aligning product, architecture, analytics, frontend, backend, and partner teams around phased plans and explicit dependencies.',
+      'Delivered platform releases on schedule by aligning product and engineering teams around phased plans and clear dependencies.',
+      'Created API-first standards, shared libraries, and testing patterns. Coached teams on clear contracts and consistent implementation.',
       'Extracted multiple domains from a monolith and migrated millions of records. Kept both systems synchronized, verified parity, and retained tested cutback paths through rollout.',
       'Replaced a search path that took more than 60 seconds with Elasticsearch, producing sub-second results.',
       'Introduced CI/CD, integration testing, and observability patterns that support same-day production fixes for customer-reported defects.',
       'Designed and load-tested a DDD/CQRS webhook platform that dispatched 10,000 calls in under 30 seconds while applying backpressure to protect downstream services.',
-      'Created API-first standards, shared libraries, and testing patterns, with practical coaching to help frontend, backend, analytics, and partner teams deliver against clearer contracts.',
       'Delivered Azure AI Foundry provisioning and LLM gateway foundations while coordinating vendor and internal platform dependencies.',
     ],
     technologies: ['Java', 'Kotlin', 'Spring Boot', 'Kafka', 'Elasticsearch', 'Axon', 'PostgreSQL', 'MongoDB', 'Azure AI'],

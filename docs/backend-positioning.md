@@ -1,12 +1,12 @@
 # Portfolio positioning
 
-Current reading review: 2026-11-27. This is presentation work, not a new architecture decision or runtime migration.
+Current positioning review: 2026-11-28. This is presentation work, not a new architecture decision or runtime migration.
 
 ## Audience and reading order
 
-Lead with Braiden Miller, Senior Software Engineer, and Java/Kotlin/Spring Boot. Follow with concrete delivery outcomes, employer experience, separately labelled personal projects, engineering approach, and contact. Keep detailed implementation references available without making them the first reading path.
+Lead with Braiden Miller, Senior Software Engineer, and Java/Kotlin/Spring Boot. The introduction and outcome band make technical leadership, large-project ownership, API standards and shared search libraries visible. Follow with employer experience, separately labelled personal projects, engineering approach, and contact. Keep detailed implementation references available without making them the first reading path.
 
-The original personal mountain photograph and descriptive alt text remain. The portfolio highlights planned releases delivered, monolith extraction, and query improvements. The complete webhook load-test example remains in optional experience detail.
+The original personal mountain photograph and descriptive alt text remain. Employer experience retains on-time delivery, synchronized domain extraction, query improvements and same-day-fix patterns. API standards, shared libraries and coaching now appear before optional experience details. The complete webhook load-test example remains in the disclosure.
 
 ## Confirmed facts
 
@@ -20,6 +20,10 @@ The owner refined the published wording on 2026-10-20:
 
 The owner also confirmed on-schedule delivery and repeatable delivery patterns that support same-day production fixes. No new revenue, percentages, after-timings, employers, dates, tenure, or certifications are inferred.
 
+On 2026-11-28 the owner confirmed leading large projects and teams as a technical lead, and implementing API standards and search libraries. Their stated purpose was standardized handling, reuse, consistency, good design and reviews. These facts support stronger leadership positioning. They do not establish a Staff job title, direct-report count, organization-wide adoption, quantified library savings or unconfirmed employer attribution. Official job titles and the resume artifact remain unchanged. The contact section includes staff roles as a hiring interest.
+
+The emphasis on technical direction, collaboration and enabling other engineers is informed by [GitLab’s Staff Backend Engineer framework](https://handbook.gitlab.com/handbook/engineering/careers/matrix/development/dev/backend/staff/). This is a presentation reference, not a claim of equivalence to a particular company’s level.
+
 ## Project boundaries
 
 Platform App Lab and Media Transfer are personal engineering work. Partial ports/adapters adoption and cross-module boundary debt remain documented. Integration status belongs to the current Developer guides; the earlier blanket disabled-integration list is superseded. In particular, private OpenFGA availability is distinct from selected route/mode enforcement.
@@ -30,6 +34,6 @@ Native iPhone sharing and native PDF viewer behavior need their own device accep
 
 ## Verification and follow-up
 
-See [the current review](reading-review-20261127.md) for evidence and limits. The [2026-10-20 record](https://github.com/braidenm/portfolio/blob/bae440de6bf696f25b43d42a27da648df959cd46/docs/backend-positioning.md) retains the earlier validation history.
+See [the visual review](visual-review-20261128.md) for layout evidence and limits. The [2026-10-20 record](https://github.com/braidenm/portfolio/blob/bae440de6bf696f25b43d42a27da648df959cd46/docs/backend-positioning.md) retains the earlier validation history.
 
 Resume source/PDF changes must follow [resume maintenance](resume-maintenance.md), including the Platform Demo mirror. Backend/security admission, runtime upgrades, and release operations remain separate from this presentation slice.
