@@ -45,14 +45,15 @@ test('the first screen positions senior engineering without changing the career 
   expect(hero.querySelector('img').getAttribute('alt')).toContain('Braiden Miller');
 });
 
-test('professional highlights explain delivery, monolith extraction and query improvements', () => {
+test('professional highlights explain technical leadership, shared standards and domain extraction', () => {
   const outcomes = renderSection(<Hero />).querySelector('[aria-labelledby="outcomes-heading"]');
   expect(professionalOutcomes).toHaveLength(3);
-  expect(outcomes.textContent).toContain('Planned releases delivered');
-  expect(outcomes.textContent).toContain('product and engineering teams');
+  expect(outcomes.textContent).toContain('Technical leadership');
+  expect(outcomes.textContent).toContain('Led large projects and engineering teams');
+  expect(outcomes.textContent).toContain('API standards and shared libraries');
+  expect(outcomes.textContent).toContain('consistent basis for API design and review');
   expect(outcomes.textContent).toContain('Domains moved out of a monolith');
   expect(outcomes.textContent).toContain('systems synchronized');
-  expect(outcomes.textContent).toContain('60+ second search path with sub-second Elasticsearch results');
   expect(outcomes.textContent).not.toMatch(/10,000|two-week|one.click/i);
 });
 
@@ -157,6 +158,7 @@ test('experience keeps the core delivery story visible and preserves deeper exam
   const role = section.querySelector('article[aria-labelledby="pax8-role"]');
   const main = role.querySelector('ul');
   expect(main.textContent).toContain('on schedule');
+  expect(main.textContent).toContain('API-first standards, shared libraries');
   expect(main.textContent).toContain('both systems synchronized');
   expect(main.textContent).toContain('sub-second');
   expect(main.textContent).toContain('same-day production fixes');

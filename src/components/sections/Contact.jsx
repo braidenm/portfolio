@@ -9,8 +9,8 @@ const Contact = () => (
     <Container maxWidth="lg">
       <Typography variant="h3" component="h2" sx={{ mb: 2 }}>Get in touch</Typography>
       <Typography sx={{ maxWidth: 760, mb: 3, color: 'rgba(255,255,255,0.85)' }}>
-        I&apos;m interested in senior software engineering roles involving product collaboration
-        and reliable delivery.
+        I&apos;m interested in senior and staff software engineering roles involving technical leadership,
+        product collaboration, and reliable delivery.
       </Typography>
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mb: 5, alignItems: { sm: 'flex-start' } }}>
         <Button href={'mailto:' + personalInfo.email} variant="contained" color="secondary" size="large" startIcon={<Email />}>Email me</Button>

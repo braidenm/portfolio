@@ -29,11 +29,11 @@ const WorkHistoryCard = ({ work }) => (
         </Box>
       </Box>
       <Divider sx={{ mb: 2 }} />
-      <DescriptionList items={work.description.slice(0, 4)} />
-      {work.description.length > 4 && (
+      <DescriptionList items={work.description.slice(0, work.highlightCount ?? 4)} />
+      {work.description.length > (work.highlightCount ?? 4) && (
         <Box component="details" className="portfolio-details" sx={{ mb: 2 }}>
           <summary>More about this role</summary>
-          <DescriptionList items={work.description.slice(4)} />
+          <DescriptionList items={work.description.slice(work.highlightCount ?? 4)} />
         </Box>
       )}
       <Stack direction="row" useFlexGap spacing={1} flexWrap="wrap">

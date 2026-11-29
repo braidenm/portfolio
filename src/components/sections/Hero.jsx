@@ -47,7 +47,7 @@ const Hero = () => {
       <Box component="section" aria-labelledby="outcomes-heading" sx={{ background: 'linear-gradient(120deg, #112E2B, #184B45)', color: '#FFFFFF', py: { xs: 4, md: 5 }, borderTop: '1px solid rgba(194,232,220,0.22)' }}>
         <Container maxWidth="lg">
           <Typography component="h2" id="outcomes-heading" variant="subtitle1" sx={{ fontWeight: 700, mb: 3 }}>
-            Selected professional outcomes
+            Leadership and delivery
           </Typography>
           <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(3, minmax(0, 1fr))' }, gap: 4 }}>
             {professionalOutcomes.map((outcome) => (

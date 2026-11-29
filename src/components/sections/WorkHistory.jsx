@@ -20,8 +20,8 @@ const WorkHistory = () => {
             </Grid>
             <Grid item xs={12} md={5}>
               <Typography color="text.secondary" sx={{ lineHeight: 1.7 }}>
-                Backend engineering in production: reversible migrations, API and vendor integrations,
-                performance improvements, and event-driven workflows delivered with cross-functional teams.
+                Cross-team delivery, shared engineering standards, and hands-on backend work.
+                The examples below cover the decisions, collaboration, and production results.
               </Typography>
             </Grid>
           </Grid>
