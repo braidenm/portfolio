@@ -15,7 +15,7 @@ const background = [
 ];
 
 const AboutMe = () => (
-  <SectionContainer id="about" sx={{ bgcolor: 'background.default' }}>
+  <SectionContainer id="about" sx={{ background: 'linear-gradient(180deg, #EDF3FA 0%, #FFFFFF 22%, #FFFFFF 100%)' }}>
     <Container maxWidth="lg">
       <Grid container spacing={{ xs: 4, md: 8 }} alignItems="flex-start">
         <Grid item xs={12} md={5}>

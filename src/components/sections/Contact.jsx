@@ -5,7 +5,7 @@ import SectionContainer from '../common/SectionContainer';
 import { personalInfo } from '../../data/personalInfo';
 
 const Contact = () => (
-  <SectionContainer id="contact" sx={{ bgcolor: '#0B1F33', color: 'white' }}>
+  <SectionContainer id="contact" sx={{ background: 'linear-gradient(120deg, #0B1F33, #123D3B)', color: 'white', borderTop: '4px solid #8ACDBA' }}>
     <Container maxWidth="lg">
       <Typography variant="h3" component="h2" sx={{ mb: 2 }}>Get in touch</Typography>
       <Typography sx={{ maxWidth: 760, mb: 3, color: 'rgba(255,255,255,0.85)' }}>

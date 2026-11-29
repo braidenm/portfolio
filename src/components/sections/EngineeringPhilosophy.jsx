@@ -26,7 +26,7 @@ const aiWorkflow = [
 ];
 
 const EngineeringPhilosophy = () => (
-  <SectionContainer id="philosophy" sx={{ bgcolor: 'background.default' }}>
+  <SectionContainer id="philosophy" sx={{ background: 'linear-gradient(180deg, #EDF5F1 0%, #FFF8EC 14%, #FFF8EC 100%)' }}>
     <Container maxWidth="lg">
       <Typography component="p" sx={{ color: 'secondary.main', fontWeight: 700, textTransform: 'uppercase' }}>Engineering approach</Typography>
       <Typography variant="h3" component="h2" sx={{ mt: 1.5, mb: 3 }}>How I build software</Typography>
@@ -40,7 +40,7 @@ const EngineeringPhilosophy = () => (
           </Grid>
         ))}
       </Grid>
-      <Box sx={{ mt: 4, p: { xs: 2.5, sm: 3 }, bgcolor: 'background.paper', borderLeft: 3, borderColor: 'secondary.main' }}>
+      <Box sx={{ mt: 4, p: { xs: 2.5, sm: 3 }, bgcolor: '#FFFFFF', borderLeft: 3, borderColor: 'secondary.main' }}>
         <Typography component="h3" variant="subtitle1" sx={{ fontWeight: 700 }}>Example: removing a photo</Typography>
         <Typography sx={{ mt: 1, mb: 1, maxWidth: 850 }} color="text.secondary">
           Agree who can remove it, how the gallery changes, and when storage cleanup is safe.

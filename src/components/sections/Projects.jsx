@@ -6,7 +6,7 @@ import ProjectCard from '../common/ProjectCard';
 import { projects } from '../../data/projects';
 
 const Projects = () => (
-  <SectionContainer id="projects" sx={{ bgcolor: 'background.paper' }}>
+  <SectionContainer id="projects" sx={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #EDF5F1 12%, #EDF5F1 100%)' }}>
     <Container maxWidth="lg">
       <Grid container spacing={{ xs: 3, md: 8 }} alignItems="end" sx={{ mb: 6 }}>
         <Grid item xs={12} md={7}>
