@@ -15,7 +15,7 @@ const Skills = () => (
             Technical skills
           </Typography>
           <Typography variant="h3" component="h2" sx={{ mt: 1.5 }}>
-            Backend depth, end-to-end perspective
+            Languages, tools, and systems
           </Typography>
         </Grid>
         <Grid item xs={12} md={5}>

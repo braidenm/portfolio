@@ -34,6 +34,8 @@ prove physical-device PDF rendering or authenticated application behavior.
 
 ## Review records
 
+- [November 29 reading and navigation review](reading-review-20261129.md):
+  clearer project summaries, section focus and responsive verification.
 - [November 28 presentation and leadership review](visual-review-20261128.md):
   the newer layout, validation results, and remaining acceptance limits.
 - [November 27 reading review](reading-review-20261127.md): earlier findings

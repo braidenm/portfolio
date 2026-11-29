@@ -19,8 +19,13 @@ import './App.css';
 
 const MainLayout = () => (
   <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+    <Box component="a" href="#main-content" tabIndex={0} sx={{
+      position: 'fixed', top: 8, left: 16, zIndex: 1400, p: '12px 16px',
+      bgcolor: '#FFFFFF', color: '#0B1F33', fontWeight: 700, transform: 'translateY(-160%)',
+      '&:focus': { transform: 'none', outline: '3px solid #2f6faf' },
+    }}>Skip to content</Box>
     <Header />
-    <Box component="main" sx={{ flexGrow: 1 }}>
+    <Box component="main" id="main-content" tabIndex={-1} sx={{ flexGrow: 1 }}>
       <Hero />
       <WorkHistory />
       <Projects />
