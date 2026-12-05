@@ -1,0 +1,91 @@
+# One-off metadata-only maintenance branch. Do not merge this workflow into main.
+# No checkout, build, artifact download, deployment, production route or stored credential.
+name: Prune reviewed obsolete artifacts
+on:
+  push:
+    branches: [maintenance/prune-reviewed-artifacts-20261205]
+permissions: {}
+concurrency:
+  group: prune-reviewed-artifacts-20261205
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    if: github.repository == 'braidenm/portfolio' && github.ref == 'refs/heads/maintenance/prune-reviewed-artifacts-20261205'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: write
+      pull-requests: read
+    steps:
+      - name: Delete only preflight-verified obsolete artifact IDs
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            
+            const expectedRepositoryId = 1130151918;
+            const plan = [{"id":15320884549,"name":"braidenm~portfolio~QTCV5U.dockerbuild","bytes":38437,"digest":"sha256:2af9e0294fed17392b07e1b36d6a2e9a497941d65ac5fc601340602f8792e0b4","run":46289135299,"sha":"38bcb1c601cf380aee32d814c2a9ab23c1aa5c43"},{"id":15301840679,"name":"braidenm~portfolio~GW0FRS.dockerbuild","bytes":38770,"digest":"sha256:c16cbfc8d7b29729a258c4c3d796bb589146a616176fceca0e864d1c93b11799","run":46239703938,"sha":"967bf67fa4766fdff3be502935f697f00a6c04da"},{"id":15301822453,"name":"braidenm~portfolio~H02MMW.dockerbuild","bytes":36773,"digest":"sha256:22095a3cd711aea09fee825b86fcc1c52635f72009135890092ee6f7508db382","run":46240985350,"sha":"d2ac885155ba7dccef75026884abc4f86aae49ab"},{"id":15289461845,"name":"braidenm~portfolio~FTZQD2.dockerbuild","bytes":37450,"digest":"sha256:78729155924a6a177184d318017a2897e83c02ad7810cfdcf67a85582d0628b2","run":46209885080,"sha":"08fff90d70c41729e3b109e8c29263147207917a"},{"id":15288449633,"name":"braidenm~portfolio~6T7WT6.dockerbuild","bytes":33762,"digest":"sha256:54000268ac5b4e98ca45c7381ffa33194dba6bb28eea5e8d24f882e3611987ff","run":46208791287,"sha":"6505a0f228d17d4ed44bf787a1f599d634beda04"},{"id":15221932094,"name":"braidenm~portfolio~IZZHQC.dockerbuild","bytes":37774,"digest":"sha256:33e136ac0d9499bc414ba3485b3fbf5dce946d65afcc75a597ae5570897ebc10","run":46045126890,"sha":"fa7b5d04bc05a8a4ca591a9110ce3033ee33aff9"},{"id":15220523645,"name":"braidenm~portfolio~K3GPHG.dockerbuild","bytes":39421,"digest":"sha256:441472c1d103aa7493530660049c46bc25c1bc9163071745874ef29af9799fc2","run":46043765304,"sha":"22465853acdbcb0e3c91202685fec1d103a534b8"},{"id":14158284198,"name":"braidenm~portfolio~F3KC5N.dockerbuild","bytes":36707,"digest":"sha256:680ee1e8cc1a90ae5e4094fd97c16d5cb970e7962e7df44b6ebf5c98dc2a3e68","run":43706177091,"sha":"bae440de6bf696f25b43d42a27da648df959cd46"},{"id":14151997037,"name":"braidenm~portfolio~X6JM33.dockerbuild","bytes":38402,"digest":"sha256:4bbcc6c53bbbeddb322f5e0098ea383a0c41fb272a0b47bcd088313e2dc5e5ee","run":43690111407,"sha":"4b95a4569de49ab63a6457ce579890bf0bc0eec5"}];
+            const protectedRuns = new Set([46287075431]);
+            const allowedName = name => name === 'identity-assembled' || /^native-(mongo|private-import)-docker-proof$/.test(name) || /\.dockerbuild$/.test(name);
+            if (context.eventName !== 'push' || context.ref !== 'refs/heads/maintenance/prune-reviewed-artifacts-20261205' ||
+                context.repo.owner !== 'braidenm' || Number(context.payload.repository.id) !== expectedRepositoryId ||
+                Number(context.payload.repository.owner.id) !== 44215293) {
+              throw new Error('Cleanup source or repository identity refused');
+            }
+            if (!plan.length || plan.length > 200 || new Set(plan.map(item => item.id)).size !== plan.length ||
+                plan.some(item => !Number.isSafeInteger(item.id) || item.id <= 0 || !allowedName(item.name) ||
+                  !/^sha256:[0-9a-f]{64}$/.test(item.digest) || !/^[0-9a-f]{40}$/.test(item.sha) ||
+                  !Number.isSafeInteger(item.run) || !Number.isSafeInteger(item.bytes) || item.bytes <= 0 || protectedRuns.has(item.run))) {
+              throw new Error('Cleanup plan refused');
+            }
+            const repo = {owner: context.repo.owner, repo: context.repo.repo};
+            const openPulls = await github.paginate(github.rest.pulls.list, {...repo, state:'open', per_page:100});
+            const protectedHeads = new Set(openPulls.map(pull => pull.head.sha));
+            const runCache = new Map();
+            const candidates = [];
+            let absent = 0, protectedCount = 0;
+            for (const item of plan) {
+              let artifact;
+              try {
+                artifact = (await github.rest.actions.getArtifact({...repo, artifact_id:item.id})).data;
+              } catch (error) {
+                if (error.status === 404) { absent++; continue; }
+                throw error;
+              }
+              if (artifact.id !== item.id || artifact.name !== item.name || artifact.size_in_bytes !== item.bytes ||
+                  artifact.digest !== item.digest || artifact.workflow_run?.id !== item.run ||
+                  artifact.workflow_run?.head_sha !== item.sha || artifact.workflow_run?.repository_id !== expectedRepositoryId ||
+                  !Number.isFinite(Date.parse(artifact.created_at)) || Date.parse(artifact.created_at) >= Date.parse('2026-12-05T00:00:00Z')) {
+                throw new Error('Artifact metadata differs from the reviewed plan');
+              }
+              if (!runCache.has(item.run)) {
+                runCache.set(item.run, (await github.rest.actions.getWorkflowRun({...repo,run_id:item.run})).data);
+              }
+              const run = runCache.get(item.run);
+              if (run.repository?.id !== expectedRepositoryId || run.head_sha !== item.sha) {
+                throw new Error('Producer identity differs from the reviewed plan');
+              }
+              if (run.status !== 'completed' || protectedHeads.has(item.sha)) {
+                protectedCount++; continue;
+              }
+              candidates.push(item);
+            }
+            // No deletion happens until every available candidate has passed preflight.
+            // Artifact IDs are immutable; no workflow runs, logs, releases, packages or caches are deleted.
+            let deleted = 0, bytes = 0;
+            for (const item of candidates) {
+              const response = await github.rest.actions.deleteArtifact({...repo,artifact_id:item.id});
+              if (response.status !== 204) throw new Error('Artifact deletion did not return its expected receipt');
+              deleted++; bytes += item.bytes;
+            }
+            const remaining = await github.paginate(github.rest.actions.listArtifactsForRepo,{...repo,per_page:100});
+            const deletedIds = new Set(candidates.map(item=>item.id));
+            if (remaining.some(item=>deletedIds.has(item.id))) throw new Error('Deleted artifacts still appear in the repository inventory');
+            core.setOutput('deleted',String(deleted));
+            core.setOutput('bytes',String(bytes));
+            await core.summary.addHeading('Reviewed obsolete artifact cleanup').addRaw(
+              'Deleted: '+deleted+' artifacts; '+bytes+' bytes ('+(bytes/1048576).toFixed(2)+' MiB).\\n\\n'+
+              'Already absent: '+absent+'. Protected current/active producers: '+protectedCount+'.\\n\\n'+
+              'Current release evidence, workflow logs, releases, packages and caches were preserved.'
+            ).write();
+            core.info('Deleted '+deleted+' obsolete artifacts ('+bytes+' bytes); verification passed.');
+            
