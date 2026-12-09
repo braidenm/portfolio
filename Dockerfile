@@ -1,5 +1,5 @@
 # build stage: same Node release CI tests with (.github/workflows/ci.yml)
-FROM node:24.18.1-alpine@sha256:f70403e87646dc51b45295f4b8b70cdad0b63d2297c4c9899119b03f7af7a6b3 AS build-stage
+FROM node:26.14.0-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS build-stage
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
