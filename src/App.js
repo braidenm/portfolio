@@ -2,7 +2,7 @@ import React from 'react';
 import { ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import { Box } from '@mui/material';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router';
 import theme from './theme/theme';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';

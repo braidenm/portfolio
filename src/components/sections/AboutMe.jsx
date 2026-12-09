@@ -17,8 +17,8 @@ const background = [
 const AboutMe = () => (
   <SectionContainer id="about" sx={{ background: 'linear-gradient(180deg, #EDF3FA 0%, #FFFFFF 22%, #FFFFFF 100%)' }}>
     <Container maxWidth="lg">
-      <Grid container spacing={{ xs: 4, md: 8 }} alignItems="flex-start">
-        <Grid item xs={12} md={5}>
+      <Grid container spacing={{ xs: 4, md: 8 }} sx={{ alignItems: 'flex-start' }}>
+        <Grid size={{ xs: 12, md: 5 }}>
           <Typography component="p" sx={{ color: 'secondary.main', fontWeight: 700, letterSpacing: 0, textTransform: 'uppercase' }}>
             About
           </Typography>
@@ -26,7 +26,7 @@ const AboutMe = () => (
             Background and experience
           </Typography>
         </Grid>
-        <Grid item xs={12} md={7}>
+        <Grid size={{ xs: 12, md: 7 }}>
           <Typography variant="h6" component="p" sx={{ color: 'text.primary', lineHeight: 1.65 }}>
             {personalInfo.aboutMe}
           </Typography>

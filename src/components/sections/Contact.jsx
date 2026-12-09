@@ -17,15 +17,15 @@ const Contact = () => (
         <Button href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" variant="outlined" size="large" startIcon={<LinkedIn />} sx={{ color: 'white', borderColor: 'rgba(255,255,255,0.7)' }}>Connect on LinkedIn</Button>
       </Stack>
       <Grid container spacing={3}>
-        <Grid item xs={12} sm={6} md={5}>
+        <Grid size={{ xs: 12, sm: 6, md: 5 }}>
           <Typography component="h3" variant="subtitle1" sx={{ fontWeight: 700, mb: 1 }}>Email</Typography>
           <Link href={'mailto:' + personalInfo.email} color="inherit" sx={{ display: 'inline-block', py: 1, overflowWrap: 'anywhere' }}>{personalInfo.email}</Link>
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Typography component="h3" variant="subtitle1" sx={{ fontWeight: 700, mb: 1 }}>Phone</Typography>
           <Link href={'tel:' + personalInfo.phone} color="inherit" sx={{ display: 'inline-block', py: 1 }}>{personalInfo.phone}</Link>
         </Grid>
-        <Grid item xs={12} md={4}>
+        <Grid size={{ xs: 12, md: 4 }}>
           <Typography component="h3" variant="subtitle1" sx={{ fontWeight: 700, mb: 1 }}>Source and projects</Typography>
           <Box>
             <Link href={personalInfo.github} target="_blank" rel="noopener noreferrer" color="inherit" sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, py: 1 }}><GitHub fontSize="small" />GitHub profile</Link>

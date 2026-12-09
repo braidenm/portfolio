@@ -32,7 +32,7 @@ const EngineeringPhilosophy = () => (
       <Typography variant="h3" component="h2" sx={{ mt: 1.5, mb: 3 }}>How I build software</Typography>
       <Grid container spacing={3}>
         {principles.map((item) => (
-          <Grid item xs={12} sm={6} key={item.title}>
+          <Grid size={{ xs: 12, sm: 6 }} key={item.title}>
             <Box sx={{ borderTop: 2, borderColor: 'primary.main', pt: 2 }}>
               <Typography variant="h6" component="h3" sx={{ fontWeight: 700 }}>{item.title}</Typography>
               <Typography color="text.secondary" sx={{ mt: 1, maxWidth: 540 }}>{item.description}</Typography>
@@ -54,7 +54,7 @@ const EngineeringPhilosophy = () => (
         <summary>Standards and practices: DDD, OpenAPI, OWASP, and testing</summary>
         <Grid container spacing={3} sx={{ pt: 2, pb: 1 }}>
           {standards.map((item) => (
-            <Grid item xs={12} sm={6} key={item.title}>
+            <Grid size={{ xs: 12, sm: 6 }} key={item.title}>
               <Typography component="h3" variant="subtitle1" sx={{ fontWeight: 700 }}>{item.title}</Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>{item.description}</Typography>
             </Grid>
