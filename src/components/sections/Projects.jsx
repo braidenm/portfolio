@@ -8,8 +8,8 @@ import { projects } from '../../data/projects';
 const Projects = () => (
   <SectionContainer id="projects" sx={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #EDF5F1 12%, #EDF5F1 100%)' }}>
     <Container maxWidth="lg">
-      <Grid container spacing={{ xs: 3, md: 8 }} alignItems="end" sx={{ mb: 6 }}>
-        <Grid item xs={12} md={7}>
+      <Grid container spacing={{ xs: 3, md: 8 }} sx={{ alignItems: 'end', mb: 6 }}>
+        <Grid size={{ xs: 12, md: 7 }}>
           <Typography component="p" sx={{ color: 'secondary.main', fontWeight: 700, letterSpacing: 0, textTransform: 'uppercase' }}>
             Personal engineering work
           </Typography>
@@ -17,7 +17,7 @@ const Projects = () => (
             Projects you can explore
           </Typography>
         </Grid>
-        <Grid item xs={12} md={5}>
+        <Grid size={{ xs: 12, md: 5 }}>
           <Typography color="text.secondary" sx={{ lineHeight: 1.7 }}>
             Separate from my professional work, these projects show how I design, build, and operate
             software. Try the apps, follow one feature, or read the technical guides.

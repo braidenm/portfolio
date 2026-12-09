@@ -18,9 +18,7 @@ const Footer = () => {
       <Container>
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
-          spacing={2}
-          justifyContent="space-between"
-          alignItems="center"
+          spacing={2} sx={{ justifyContent: 'space-between', alignItems: 'center' }}
         >
           <Typography variant="body2" color="text.secondary">
             © {new Date().getFullYear()} {personalInfo.name}. All rights reserved.

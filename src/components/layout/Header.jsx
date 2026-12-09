@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AppBar, Toolbar, Typography, Box } from '@mui/material';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import Navigation from './Navigation';
 import { focusSection, isPlainNavigation } from '../../utils/sectionNavigation';
 

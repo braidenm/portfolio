@@ -15,7 +15,7 @@ const Hero = () => {
           component="img"
           src="/images/mountain.jpg"
           alt="Braiden Miller on a winter mountain summit in Colorado"
-          fetchpriority="high"
+          fetchPriority="high"
           sx={{ display: 'block', position: { xs: 'relative', md: 'absolute' }, inset: 0, width: '100%', height: { xs: 320, sm: 420, md: '100%' }, objectFit: 'cover', objectPosition: { xs: '28% 30%', md: '30% 35%' } }}
         />
         <Box aria-hidden sx={{ position: 'absolute', inset: 0, height: { xs: 320, sm: 420, md: '100%' }, background: { xs: 'linear-gradient(180deg, rgba(11,31,51,0.65) 0%, transparent 35%, transparent 72%, #112E2B 100%)', md: 'linear-gradient(180deg, rgba(11,31,51,0.6), transparent 26%), linear-gradient(90deg, rgba(17,46,43,0.08) 20%, rgba(17,46,43,0.82) 55%, rgba(17,46,43,0.96) 100%)' } }} />

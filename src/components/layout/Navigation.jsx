@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Box, Button, Drawer, List, ListItem, ListItemButton, ListItemText, IconButton, useTheme, useMediaQuery } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 import { NAV_ITEMS } from '../../utils/constants';
 import { focusSection, isPlainNavigation } from '../../utils/sectionNavigation';
 
@@ -57,7 +57,7 @@ const Navigation = () => {
             }}
               aria-current={activeSection === item.section ? 'location' : undefined}
               sx={{ textAlign: 'center', minHeight: 48, color: activeSection === item.section ? 'primary.main' : 'inherit' }}>
-              <ListItemText primary={item.label} primaryTypographyProps={{ fontWeight: activeSection === item.section ? 700 : 400 }} />
+              <ListItemText primary={item.label} slotProps={{ primary: { fontWeight: activeSection === item.section ? 700 : 400 } }} />
             </ListItemButton>
           </ListItem>
         ))}
@@ -71,12 +71,14 @@ const Navigation = () => {
         aria-expanded={mobileOpen} aria-controls="portfolio-mobile-navigation" onClick={() => setMobileOpen((open) => !open)} sx={{ color: 'white', minWidth: 44, minHeight: 44 }}><MenuIcon /></IconButton>
       <Drawer variant="temporary" open={mobileOpen} onClose={() => setMobileOpen(false)}
         ModalProps={{ keepMounted: true, disableRestoreFocus: Boolean(pendingSection.current) }}
-        PaperProps={{ component: 'nav', id: 'portfolio-mobile-navigation', 'aria-label': 'Sections' }}
-        SlideProps={{ onExited: () => {
-          const id = pendingSection.current;
-          pendingSection.current = null;
-          if (id) focusSection(id);
-        } }}
+        slotProps={{
+          paper: { component: 'nav', id: 'portfolio-mobile-navigation', 'aria-label': 'Sections' },
+          transition: { onExited: () => {
+            const id = pendingSection.current;
+            pendingSection.current = null;
+            if (id) focusSection(id);
+          } },
+        }}
         sx={{ '& .MuiDrawer-paper': { boxSizing: 'border-box', width: 240 } }}>{drawer}</Drawer>
     </>
   ) : (

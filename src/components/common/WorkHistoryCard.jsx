@@ -36,7 +36,7 @@ const WorkHistoryCard = ({ work }) => (
           <DescriptionList items={work.description.slice(work.highlightCount ?? 4)} />
         </Box>
       )}
-      <Stack direction="row" useFlexGap spacing={1} flexWrap="wrap">
+      <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: 'wrap' }}>
         {work.technologies.map((tech) => <Chip key={tech} label={tech} size="small" variant="outlined" />)}
       </Stack>
     </CardContent>

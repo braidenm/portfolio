@@ -19,7 +19,7 @@ admission and delivery work.
 
 ## Develop and verify
 
-Install from the committed npm lockfile and start the existing React 18 / MUI 5 /
+Install from the committed npm lockfile and start the React 19 / MUI 9 / React Router 7 /
 Create React App development server:
 
 ```text

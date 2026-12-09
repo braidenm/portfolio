@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, Typography, Button, Container } from '@mui/material';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import ConstructionIcon from '@mui/icons-material/Construction';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
